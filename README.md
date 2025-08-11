@@ -20,6 +20,14 @@ O código é modular e dividido em **tasks** independentes, cada uma responsáve
   - `WiFi.h` – Gerenciamento de conexão Wi-Fi.
   - `DHT.h` – Leitura do sensor de temperatura e umidade.
 
+## Ligação Elétrica
+
+A ligação elétrica do projeto de exemplo inicial com o sensor de temperatura pode ser observado abaixo:
+
+![dht22_schematic](docs/images/image.png)
+
+Esse mesmo protótipo pode ser expandido para contemplar os demais sensores conforme a evolução do projeto
+
 ## 🚀 Funcionalidades
 
 - Leitura periódica da **temperatura** e **umidade**.
