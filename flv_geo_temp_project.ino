@@ -44,6 +44,7 @@ void temperature_task(temp_infos_t *temp_infos)
   unsigned long current_time = millis();
   if (current_time - last_time < READ_TEMPERATURE_INTERVAL)
   {
+      temp_infos->new_data = 0;
       return;
   }
   last_time = current_time;
@@ -51,10 +52,17 @@ void temperature_task(temp_infos_t *temp_infos)
   Serial.println("[D] Lendo dados do sensor de temperatura e humidade");
   temp_infos->temperature = dht.readTemperature();
   temp_infos->humidity = dht.readHumidity();
+  
   temp_infos->new_data = 1;
+
   Serial.printf("Temperatura: %.2f, humidade: %.2f", temp_infos->temperature, temp_infos->humidity);
 }
 
+/**
+ * @brief Inicializa o módulo GPS
+ * 
+ * @return int 0 se sucesso, outro valor em caso de erro
+ */
 int gps_init() {
   Serial.println("[D] Inicializando GPS");
   // Simulação de inicialização do GPS
@@ -66,6 +74,7 @@ void gps_task(gps_infos_t *gps_infos) {
   unsigned long current_time = millis();
   if (current_time - last_time < READ_GPS_INTERVAL)
   {
+      gps_infos->new_data = 0;
       return;
   }
   last_time = current_time;
@@ -74,6 +83,7 @@ void gps_task(gps_infos_t *gps_infos) {
   // Simulação de leitura GPS
   gps_infos->latitude = 37.7749; // Exemplo: Latitude de São Francisco
   gps_infos->longitude = -122.4194; // Exemplo: Longitude de São Francisco
+  
   gps_infos->new_data = 1;
 
   Serial.printf("GPS - Latitude: %.4f, Longitude: %.4f\n", gps_infos->latitude, gps_infos->longitude);
